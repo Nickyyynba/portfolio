@@ -96,88 +96,104 @@ body{background:#F97316;overflow:hidden;font-family:'Nunito',sans-serif;touch-ac
 
 /* ============ TOUCH CONTROLS ============ */
 .touch-controls{
-  display:none;
   position:fixed;
   bottom:0;left:0;right:0;
   z-index:15;
   pointer-events:none;
-  padding:0 .8rem 1rem;
+  padding:0 clamp(.5rem,3vw,1.2rem) clamp(.6rem,3vh,1.2rem);
+  display:flex;
   justify-content:space-between;
   align-items:flex-end;
 }
-/* D-PAD grid */
+
+/* LEFT: D-PAD */
 .dpad-touch{
   pointer-events:all;
   display:grid;
-  grid-template-columns:56px 56px 56px;
-  grid-template-rows:56px 56px;
-  gap:6px;
+  grid-template-columns:repeat(3, clamp(48px,13vw,64px));
+  grid-template-rows:repeat(2,  clamp(48px,13vw,64px));
+  gap:clamp(4px,1.2vw,8px);
 }
 .dpad-touch .btn-touch{
-  width:56px;height:56px;
-  background:rgba(249,115,22,.55);
-  border:2px solid rgba(255,255,255,.7);
-  border-radius:14px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:.9rem;font-weight:900;color:#fff;
+  width:clamp(48px,13vw,64px);
+  height:clamp(48px,13vw,64px);
+  background:rgba(249,115,22,.60);
+  border:2px solid rgba(255,255,255,.75);
+  border-radius:clamp(10px,2.5vw,16px);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1px;
+  font-weight:900;color:#fff;
   cursor:pointer;user-select:none;-webkit-user-select:none;
-  transition:background .08s, transform .08s, box-shadow .08s;
   touch-action:none;
-  box-shadow:0 3px 10px rgba(0,0,0,.22);
-  text-shadow:0 1px 3px rgba(0,0,0,.3);
-  flex-direction:column;gap:1px;
+  box-shadow:0 4px 12px rgba(0,0,0,.25);
+  text-shadow:0 1px 3px rgba(0,0,0,.35);
+  transition:background .08s,transform .08s,box-shadow .08s;
 }
-.dpad-touch .btn-touch .key-arrow{ font-size:1.3rem;line-height:1; }
-.dpad-touch .btn-touch .key-label{ font-size:.52rem;letter-spacing:.08em;opacity:.85;line-height:1; }
+.dpad-touch .btn-touch .key-arrow{ font-size:clamp(1.1rem,3.5vw,1.5rem);line-height:1; }
+.dpad-touch .btn-touch .key-label{ font-size:clamp(.44rem,1.5vw,.6rem);letter-spacing:.08em;opacity:.9;line-height:1; }
 .dpad-touch .btn-touch:active,
 .dpad-touch .btn-touch.pressed{
-  background:rgba(249,115,22,.95);
-  transform:scale(.9);
+  background:rgba(249,115,22,1);
+  transform:scale(.88);
   box-shadow:0 1px 5px rgba(0,0,0,.3);
 }
-/* grid positions */
-.btn-up   { grid-column:2; grid-row:1; }
-.btn-left { grid-column:1; grid-row:2; }
-.btn-down { grid-column:2; grid-row:2; }
-.btn-right{ grid-column:3; grid-row:2; }
+.btn-up   { grid-column:2;grid-row:1; }
+.btn-left { grid-column:1;grid-row:2; }
+.btn-down { grid-column:2;grid-row:2; }
+.btn-right{ grid-column:3;grid-row:2; }
 
-/* RIGHT SIDE */
+/* RIGHT: music + enter */
 .touch-right{
   pointer-events:all;
   display:flex;
   flex-direction:column;
   align-items:flex-end;
-  gap:.5rem;
+  gap:clamp(.35rem,1.5vw,.6rem);
 }
-.btn-action{
-  width:58px;height:58px;
-  background:rgba(255,255,255,.25);
-  border:2px solid rgba(255,255,255,.5);
+
+/* ENTER button */
+.btn-enter{
+  width:clamp(56px,16vw,72px);
+  height:clamp(56px,16vw,72px);
+  background:rgba(249,115,22,.70);
+  border:2px solid rgba(255,255,255,.75);
   border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-size:.55rem;font-weight:900;color:#fff;
-  text-align:center;line-height:1.2;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;
   cursor:pointer;user-select:none;-webkit-user-select:none;
   touch-action:none;
+  box-shadow:0 4px 14px rgba(0,0,0,.28);
+  transition:background .08s,transform .08s;
   font-family:'Nunito',sans-serif;
 }
-.btn-action:active,.btn-action.pressed{background:rgba(255,255,255,.5);}
-
-/* Show touch d-pad ALWAYS (desktop + mobile) */
-.touch-controls{display:flex !important;}
-/* Hide the old static desktop dpad hint - replaced by touch buttons */
-.dpad{display:none !important;}
-
-@media (max-width:768px),(pointer:coarse){
-  #mm{width:72px;height:72px;}
-  .bot{padding:.4rem .7rem;}
-  .nh{transform:translate(-50%,40px);}
-  .tl{top:.6rem;left:.7rem;}
+.btn-enter .enter-icon{ font-size:clamp(1.1rem,3.5vw,1.4rem);color:#fff;line-height:1; }
+.btn-enter .enter-label{ font-size:clamp(.38rem,1.3vw,.52rem);font-weight:900;color:#fff;letter-spacing:.06em;line-height:1;opacity:.9; }
+.btn-enter:active,.btn-enter.pressed{
+  background:rgba(249,115,22,1);
+  transform:scale(.88);
 }
-/* On desktop make the dpad buttons a bit smaller so they don't dominate */
+
+/* Desktop: slightly smaller buttons */
 @media (min-width:769px) and (pointer:fine){
-  .dpad-touch .btn-touch{width:44px;height:44px;font-size:1.1rem;border-radius:10px;}
-  .touch-controls{padding:0 1.2rem 1.2rem;}
+  .dpad-touch{
+    grid-template-columns:repeat(3,46px);
+    grid-template-rows:repeat(2,46px);
+    gap:5px;
+  }
+  .dpad-touch .btn-touch{ width:46px;height:46px; }
+  .btn-enter{ width:52px;height:52px; }
+  .touch-controls{ padding:0 1.4rem 1.1rem; }
+}
+
+/* Mobile: full size, safe area bottom */
+@media (max-width:768px),(pointer:coarse){
+  #mm{width:clamp(62px,16vw,88px);height:clamp(62px,16vw,88px);}
+  .bot{padding:.35rem .7rem;}
+  .nh{transform:translate(-50%,35px);}
+  .tl{top:.5rem;left:.6rem;}
+  .touch-controls{
+    padding-bottom:max(clamp(.6rem,2.5vh,1rem), env(safe-area-inset-bottom, .6rem));
+  }
 }
 </style>
 </head>
@@ -195,21 +211,37 @@ body{background:#F97316;overflow:hidden;font-family:'Nunito',sans-serif;touch-ac
 </div>
 <canvas id="mm" width="110" height="110"></canvas>
 
-<!-- BOTTOM BAR (speed only) -->
+<!-- SPEED -->
 <div class="bot">
   <div><div class="sv" id="spd">0</div><div class="sl">km/h</div></div>
 </div>
 
-<!-- TOUCH D-PAD + single music button -->
+<!-- CONTROLS -->
 <div class="touch-controls" id="touch-controls">
+  <!-- LEFT: WASD d-pad -->
   <div class="dpad-touch">
-    <div class="btn-touch btn-up"    id="tb-w" ontouchstart="tbDown('w')" ontouchend="tbUp('w')"><span class="key-arrow">&#8679;</span><span class="key-label">W</span></div>
-    <div class="btn-touch btn-left"  id="tb-a" ontouchstart="tbDown('a')" ontouchend="tbUp('a')"><span class="key-arrow">&#8678;</span><span class="key-label">A</span></div>
-    <div class="btn-touch btn-down"  id="tb-s" ontouchstart="tbDown('s')" ontouchend="tbUp('s')"><span class="key-arrow">&#8681;</span><span class="key-label">S</span></div>
-    <div class="btn-touch btn-right" id="tb-d" ontouchstart="tbDown('d')" ontouchend="tbUp('d')"><span class="key-arrow">&#8680;</span><span class="key-label">D</span></div>
+    <div class="btn-touch btn-up"    id="tb-w" ontouchstart="tbDown('w')" ontouchend="tbUp('w')">
+      <span class="key-arrow">&#8679;</span><span class="key-label">W</span>
+    </div>
+    <div class="btn-touch btn-left"  id="tb-a" ontouchstart="tbDown('a')" ontouchend="tbUp('a')">
+      <span class="key-arrow">&#8678;</span><span class="key-label">A</span>
+    </div>
+    <div class="btn-touch btn-down"  id="tb-s" ontouchstart="tbDown('s')" ontouchend="tbUp('s')">
+      <span class="key-arrow">&#8681;</span><span class="key-label">S</span>
+    </div>
+    <div class="btn-touch btn-right" id="tb-d" ontouchstart="tbDown('d')" ontouchend="tbUp('d')">
+      <span class="key-arrow">&#8680;</span><span class="key-label">D</span>
+    </div>
   </div>
+
+  <!-- RIGHT: music + enter -->
   <div class="touch-right">
     <button class="mbtn music-toggle" id="musbtn" onclick="toggleMusic()">&#9834; ON</button>
+    <div class="btn-enter" id="tb-enter"
+         ontouchstart="tbAction()" ontouchend="tbActionUp()">
+      <span class="enter-icon">&#9166;</span>
+      <span class="enter-label">OPEN</span>
+    </div>
   </div>
 </div>
 
